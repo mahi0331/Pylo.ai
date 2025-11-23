@@ -1,0 +1,30 @@
+{
+  "name": "pylo-ai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"pnpm run dev:backend\" \"pnpm run dev:frontend\"",
+    "dev:frontend": "cd frontend && pnpm dev",
+    "dev:backend": "node scripts/dev-backend.js",
+    "build": "cd frontend && pnpm build",
+    "start": "concurrently \"pnpm run start:backend\" \"pnpm run start:frontend\"",
+    "start:frontend": "cd frontend && pnpm start",
+    "start:backend": "node scripts/start-backend.js",
+    "install:frontend": "cd frontend && pnpm install",
+    "install:backend": "node scripts/install-backend.js",
+    "setup": "pnpm install && pnpm run install:frontend && pnpm run install:backend",
+    "db:init": "cd backend && python init_db.py",
+    "db:migrate": "cd backend && python migrate_data.py",
+    "db:setup": "pnpm run db:init && pnpm run db:migrate"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "dependencies": {
+    "@types/js-cookie": "^3.0.6",
+    "js-cookie": "^3.0.5",
+    "next": "14.2.14",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}
